@@ -4,11 +4,23 @@
 #ifndef OPUS4DOS_RESAMPLE_H
 #define OPUS4DOS_RESAMPLE_H
 
+#include <stdint.h>
+
+#define RESAMPLE_MAX_PERIOD 1024
+
+/* The next output frame is at input frame ipos (frame 0 being last[], the previous call's last)
+   plus a fraction: rem / period of a frame when the ratio repeats within RESAMPLE_MAX_PERIOD
+   output frames (48 kHz to 44.1 or 22.05 does, every 147), with weight[rem] its 15-bit weight;
+   otherwise frac / 2^32. Either way exact to within a part in 2^32, with no 64-bit arithmetic
+   per sample, which a 386 or 486 does slowly. */
 typedef struct {
-    unsigned long long step;    /* input samples per output sample, 32.32 */
-    unsigned long long pos;     /* where the next output sample is, 32.32, from last[] */
-    short              last[2]; /* the last input frame of the previous call */
-    int                channels;
+    unsigned long  ipos;
+    unsigned long  rem, period, step_rem;   /* a short period: rem / period, stepping by step_rem */
+    uint32_t       frac, step_frac;         /* otherwise: frac / 2^32, stepping by step_frac */
+    unsigned long  step_int;                /* whole input frames per output frame */
+    unsigned short weight[RESAMPLE_MAX_PERIOD];
+    short          last[2];
+    int            channels;
 } resampler;
 
 void resample_init(resampler *r, long in_rate, long out_rate, int channels);
