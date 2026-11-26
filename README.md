@@ -80,8 +80,9 @@ the offset, the mixer's gain, the correlation and the SNR.
   `scripts/make_media.sh` from a local music library.
 
 Decoders tuned for particular CPUs (a SILK-only 386 decoder, later 486 and Pentium ones) are
-worked on as branches of a libopus clone in `~/Projects/opus-x86`, with its test bench (OPUSDOS),
-profiling scripts, notes and measurements in its `x86-work/`; OPUS4DOS builds stock libopus.
+worked on as branches (`386-dos`, `486-dos`) of the libopus fork `external/opus` comes from
+(github.com/teknoman117/opus), with their test bench (OPUSDOS), profiling scripts, notes and
+measurements in `x86-work/`; OPUS4DOS builds stock libopus, the v1.6.1 release.
 
 ## License
 
