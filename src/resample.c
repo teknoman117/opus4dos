@@ -85,6 +85,19 @@ resample(resampler *r, const short *in, long n, short *out)
                 i++;
             }
         }
+    } else if (period && (ch == 1)) {
+        const unsigned short *weight = r->weight;
+        while (i < (unsigned long) n) {
+            const short *b = in + i;
+            *out++ = LERP(b[-1], b[0], weight[rem]);
+            produced++;
+            i += step_int;
+            rem += step_rem;
+            if (rem >= period) {
+                rem -= period;
+                i++;
+            }
+        }
     } else {
         while (i < (unsigned long) n) {
             const short *b = in + ch * i;
