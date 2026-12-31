@@ -79,10 +79,12 @@ the offset, the mixer's gain, the correlation and the SNR.
 - `media/` isn't in git: the test audio is made from commercial recordings, by
   `scripts/make_media.sh` from a local music library.
 
-Decoders tuned for particular CPUs (a SILK-only 386 decoder, later 486 and Pentium ones) are
-worked on as branches (`386-dos`, `486-dos`) of the libopus fork `external/opus` comes from
-(github.com/teknoman117/opus), with their test bench (OPUSDOS), profiling scripts, notes and
-measurements in `x86-work/`; OPUS4DOS builds stock libopus, the v1.6.1 release.
+- `bench/` is OPUSDOS, which times libopus's decoder alone, with the scripts that run it on
+  emulated and real machines: `bench/README.md`.
+
+Decoders tuned for particular CPUs are worked on as branches (`386-dos`, `486-dos`) of the
+libopus fork `external/opus` comes from (github.com/teknoman117/opus), and timed with `bench/`;
+OPUS4DOS builds stock libopus, the v1.6.1 release.
 
 ## License
 
